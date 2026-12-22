@@ -1,10 +1,9 @@
-# Bereken van de volgende functies wat hun Grote O complexiteit is.
-# Je kunt commentaar gebruiken om de complexiteit er bij te schrijven.
+# Schat per opdracht de tijdscomplexiteit in met Big O-notatie.
+# Noteer je antwoord en een korte uitleg als Python-commentaar.
 
-#=============================================
-#Opdracht 1
-#=============================================
-# Dit is een simpel algoritme waarin je het maximale element uit een lijst zoekt.
+# =============================================
+# Opdracht 1 – Maximumwaarde zoeken
+# Zoekt het grootste getal in een lijst met minimaal één element.
 def vind_max(lijst):
     max_waarde = lijst[0]
     for nummer in lijst:
@@ -12,11 +11,12 @@ def vind_max(lijst):
             max_waarde = nummer
     return max_waarde
 
+# Jouw antwoord:
 
-#=============================================
-#Opdracht 2
-#=============================================
-#Dit is een sorteeralgoritme, waarbij elk element wordt vergeleken met zijn buur en wordt gewisseld indien nodig
+
+# =============================================
+# Opdracht 2 – Bubble sort
+# Sorteert een lijst van klein naar groot door aangrenzende elementen te vergelijken en zo nodig te verwisselen.
 def bubble_sort(lijst):
     n = len(lijst)
     for i in range(n):
@@ -25,35 +25,24 @@ def bubble_sort(lijst):
                 lijst[j], lijst[j+1] = lijst[j+1], lijst[j]
     return lijst
 
+# Jouw antwoord:
 
-#=============================================
-#Opdracht 3
-#=============================================
-#Dit algoritme controleert of een lijst in oplopende volgorde gesorteerd is.
+
+# =============================================
+# Opdracht 3 – Controleren of een lijst gesorteerd is
+# Controleert of de getallen in een lijst in oplopende volgorde staan (gelijke waarden zijn toegestaan).
 def is_gesorteerd(lijst):
     for i in range(1, len(lijst)):
         if lijst[i] < lijst[i - 1]:
             return False
     return True
 
-
-#=============================================
-#Opdracht 4
-#=============================================
-#Dit is een recursief algoritme om de fibonacci reeks te berekenen tot een bepaalde graad.
-#De uitdaging is hier: Hoe werkt recursie en hoeveel aanroepen worden er gedaan per stap?
-def fibonacci(n):
-    if n <= 1:
-        return n
-    return fibonacci(n - 1) + fibonacci(n - 2)
+# Jouw antwoord:
 
 
-
-#=============================================
-#Opdracht 5
-#=============================================
-# Dit algoritme doorzoekt een lijst om twee getallen te vinden die optellen tot een bepaald doel.
-# Dit wordt hier opgelost met een brute force-aanpak, maar kan geoptimaliseerd worden door een dict te gebruiken
+# =============================================
+# Opdracht 4 – Twee getallen met een gegeven som vinden
+# Zoekt twee getallen op verschillende posities die samen het opgegeven doel vormen.
 def vind_paar(lijst, doel):
     for i in range(len(lijst)):
         for j in range(i + 1, len(lijst)):
@@ -61,24 +50,4 @@ def vind_paar(lijst, doel):
                 return (lijst[i], lijst[j])
     return None
 
-
-
-#=============================================
-#Opdracht 6
-#=============================================
-# Dit is een traditioneel matrix-vermenigvuldigingsalgoritme.
-# Gegeven twee 2D-lijsten, vermenigvuldig de corresponderende rijen en kolommen.
-def matrix_vermenigvuldiging(matrix_a, matrix_b):
-    nummer_rijen_a = len(matrix_a)
-    nummer_kolommen_a = len(matrix_a[0])
-    nummer_kolommen_b = len(matrix_b[0])
-
-    resultaat = [[0 for _ in range(nummer_kolommen_b)] for _ in range(nummer_rijen_a)]
-
-    for i in range(nummer_rijen_a):
-        for j in range(nummer_kolommen_b):
-            for k in range(nummer_kolommen_a):
-                resultaat[i][j] += matrix_a[i][k] * matrix_b[k][j]
-
-    return resultaat
-
+# Jouw antwoord:
